@@ -2,7 +2,7 @@
 title = '[참고] Markdown 문법 예시'
 description = 'Codex 블로그에서 Markdown 문법이 어떻게 표시되는지 보여주는 예시 글입니다.'
 date = 2026-11-27
-draft = true
+draft = false
 toc = true
 +++
 
@@ -11,7 +11,7 @@ toc = true
 
 **굵게**, *기울임*, ~~취소선~~, `인라인 코드`를 문단 안에서 쓸 수 있습니다.[^markdown]
 
-[첫 글](getting-started.md), [강조가 들어간 **링크**](https://gohugo.io "Hugo"), 그리고 https://gohugo.io 같은 자동 링크도 지원합니다.
+[게시물 목록](/blog/), [강조가 들어간 **링크**](https://gohugo.io "Hugo"), 그리고 https://gohugo.io 같은 자동 링크도 지원합니다.
 
 ### 제목의 *강조*와 `코드`
 

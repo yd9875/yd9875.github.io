@@ -2,7 +2,7 @@
 title = '[로컬] 부트캠프 학습 보조용 로컬 웹앱'
 description = '부트캠프 수강 중 효율적인 학습을 위한 도구'
 date = 2026-11-28
-draft = true
+draft = false
 toc = true
 +++
 
