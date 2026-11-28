@@ -1,0 +1,10 @@
+{{ if eq .Type "alert" -}}
+  <blockquote class="markdown-alert markdown-alert--{{ .AlertType }}">
+    <p class="markdown-alert__title">
+      {{- or .AlertTitle (i18n (printf "markdown_alert_%s" .AlertType)) (title .AlertType) -}}
+    </p>
+    {{ .Text }}
+  </blockquote>
+{{- else -}}
+  <blockquote>{{ .Text }}</blockquote>
+{{- end }}

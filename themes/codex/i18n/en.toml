@@ -1,0 +1,26 @@
+[prev_post]
+other = "Previous Post"
+
+[next_post]
+other = "Next Post"
+
+[all_posts]
+other = "All posts"
+
+[tags]
+other = "Tags"
+
+[no_posts]
+other = "No posts yet."
+
+[menu]
+other = "Menu"
+
+[not_found]
+other = "Page not found"
+
+[markdown_heading_link]
+other = "Link to heading"
+
+[markdown_table]
+other = "Table"

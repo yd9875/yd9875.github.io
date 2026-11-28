@@ -1,0 +1,34 @@
+.social-icons {
+  display: flex;
+  justify-content: center;
+}
+
+.social-icons__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  text-decoration: none;
+
+  &:not(:last-child) {
+    margin-right: 1em;
+  }
+
+  .social-icons__icon {
+    flex-shrink: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+}
+
+.social-icons__label {
+  color: $darkGrey;
+  font-size: 0.85rem;
+}
+
+.social-icons__link:hover .social-icons__label,
+.social-icons__link:focus-visible .social-icons__label {
+  text-decoration: underline;
+}

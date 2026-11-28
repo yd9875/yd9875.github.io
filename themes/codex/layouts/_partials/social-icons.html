@@ -1,0 +1,22 @@
+{{ $currentPage := . }}
+{{ $icons := .Site.Params.iconOrder | default (slice "Twitter" "GitHub" "Email" "Mastodon" "Facebook" "GitLab" "Instagram" "LinkedIn" "YouTube") }}
+
+<div class="social-icons">
+  {{ range $icons }}
+    {{ $icon := anchorize . }} 
+    {{ if isset $currentPage.Site.Params $icon }}
+      <a
+        class="social-icons__link"
+        title="{{ . }}"
+        href="{{ index $currentPage.Site.Params $icon }}"
+        target="_blank"
+        rel="me noopener"
+      >
+        <span class="social-icons__icon" aria-hidden="true" style="background-image: url('{{ print "svg/" $icon ".svg" | relURL }}')"></span>
+        {{ if eq $icon "github" }}
+        <span class="social-icons__label">Github</span>
+        {{ end }}
+      </a>
+    {{ end }}
+  {{ end }}   
+</div>

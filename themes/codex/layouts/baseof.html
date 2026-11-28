@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+
+<head>
+  <title>{{ .Title }}{{ if not .IsHome }} | {{ .Site.Title }}{{ end }}</title>
+
+  <meta charset="UTF-8">
+  <meta name="description" content="{{ if .IsHome}}{{ .Site.Params.Description }}{{ else }}{{.Page.Params.Description}}{{ end }}">
+  <meta name="keywords" content="{{ delimit .Keywords " , " }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Twitter -->
+  {{ if isset .Site.Params "twitter" }}
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ .Title }}" />
+  <meta name="twitter:description" content="{{ if .IsHome }}{{ htmlEscape .Site.Params.description }}{{ else }}{{ htmlEscape .Description }}{{ end }}"/>
+  <meta name="twitter:site" content="{{ .Site.Params.twitterSite | default .Site.Params.twitter }}" />
+  <meta name="twitter:creator" content="{{ .Site.Params.twitterCreator | default .Site.Params.twitter }}" />
+  {{ end }}
+
+  {{ partial "favicon.html" . }}
+
+  <!-- Styles -->
+  {{ block "styles" . }} {{ end }} <!-- Get "style_opts" variable from "styles" block -->
+  {{ $base_styles_opts := .Scratch.Get "style_opts" | default (dict "src" "scss/pages/about.scss" "dest" "css/about.css") }}
+  {{ $custom_styles_opts := (dict "src" "scss/custom.scss" "dest" "css/custom.css") }}
+  
+  {{ $current_page := . }}
+  
+  {{ range (slice $base_styles_opts $custom_styles_opts) }}
+    {{/* The theme's Sass sources share variables through legacy imports. */}}
+    {{ $options := dict "targetPath" .dest "silenceDeprecations" (slice "import" "slash-div" "global-builtin" "color-functions") }}
+    {{ $style := resources.Get .src | resources.ExecuteAsTemplate .src $current_page | css.Sass $options | minify | fingerprint }}
+    <link type="text/css" rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}"/>
+  {{ end }}
+  
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+  {{ end }}
+  {{ block "links" . }} {{ end }}
+  {{ partial "seo-schema.html" .}}
+
+  {{- if hugo.IsProduction -}}
+      {{ partial "google_analytics.html" . }}
+  {{- end -}}
+</head>
+
+<body>
+  {{ partial "burger.html" .}} 
+
+  {{ partial "nav.html" .}}
+
+  <main>
+    {{ block "main" . }} {{ end }}
+  </main>
+
+  {{ block "footer" . }} {{ end }}
+
+  {{ $script := resources.Get "js/index.js" | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity | safeHTMLAttr }}" crossorigin="anonymous"></script>
+  {{ block "scripts" . }} {{ end }}
+</body>
+
+</html>

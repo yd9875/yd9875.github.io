@@ -1,0 +1,6 @@
+<h{{ .Level }}{{ with .Anchor }} id="{{ . }}"{{ end }}{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
+  {{- .Text -}}
+  {{- with .Anchor }}
+    <a class="anchor" href="#{{ . }}" aria-label="{{ i18n "markdown_heading_link" }} {{ $.PlainText }}">#</a>
+  {{- end -}}
+</h{{ .Level }}>

@@ -1,0 +1,52 @@
+baseURL = 'https://yd9875.github.io/'
+title = 'yd9875'
+theme = 'codex'
+defaultContentLanguage = 'ko'
+locale = 'ko-KR'
+timeZone = 'Asia/Seoul'
+hasCJKLanguage = true
+copyright = '© {year}  최정호'
+
+[params]
+name = 'yd9875'
+description = 'yd9875의 개인 블로그'
+dateFormat = '2006.01.02'
+github = 'https://github.com/yd9875'
+iconOrder = ['GitHub']
+
+[taxonomies]
+tag = 'tags'
+
+[markup.highlight]
+style = 'github'
+
+[markup.tableOfContents]
+endLevel = 6
+
+[markup.goldmark.renderHooks.image]
+useEmbedded = 'fallback'
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)']]
+
+[[menus.main]]
+identifier = 'about'
+name = 'Home'
+pageRef = '/'
+weight = 10
+
+[[menus.main]]
+identifier = 'blog'
+name = '게시물'
+pageRef = '/blog'
+weight = 20
+
+[[menus.main]]
+identifier = 'projects'
+name = '프로젝트'
+pageRef = '/projects'
+weight = 30

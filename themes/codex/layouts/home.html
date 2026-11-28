@@ -1,0 +1,20 @@
+{{ define "styles" }}
+    {{ $.Scratch.Set "style_opts" (dict "src" "scss/pages/about.scss" "dest" "css/about.css") }}
+{{ end }}
+
+{{ define "main" }}
+
+<div class="splash-container">
+  <div class="splash">
+    <h1>{{ .Params.heading | default .Title }}<span class="fancy" aria-hidden="true">.</span></h1>
+    {{ with .Params.email }}
+    <a class="handle" href="mailto:{{ . }}">{{ . }}</a>
+    {{ else with .Params.handle }}
+    <span class="handle">@{{ . }}</span>
+    {{ end }}
+    <h2>{{ .Params.subheading }}</h2>
+    {{ partial "social-icons.html" .}}
+  </div>
+</div>
+
+{{ end }}

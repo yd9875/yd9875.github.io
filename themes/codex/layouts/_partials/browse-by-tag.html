@@ -1,0 +1,12 @@
+<ul class="tags__list">
+  {{ range $tag, $entries := .Site.Taxonomies.tags }}
+  {{ if $.IsSection }}
+    {{ $entries = where $entries "Page.Section" $.Section }}
+  {{ end }}
+  {{ with $entries }}
+  <li class="tag__item">
+    <a class="tag__link" href="{{ "/tags/" | relLangURL}}{{ $tag | urlize }}/">{{ $tag }} ({{ len . }})</a>
+  </li>
+  {{ end }}
+  {{ end }}
+</ul>

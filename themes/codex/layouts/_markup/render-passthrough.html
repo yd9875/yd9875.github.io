@@ -1,0 +1,7 @@
+{{- $display := eq .Type "block" -}}
+{{- $math := transform.ToMath .Inner (dict "displayMode" $display "throwOnError" false) -}}
+{{- if $display -}}
+  <div class="markdown-math">{{ $math }}</div>
+{{- else -}}
+  {{- $math -}}
+{{- end -}}

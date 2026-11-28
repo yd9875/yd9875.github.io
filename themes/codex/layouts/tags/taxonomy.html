@@ -1,0 +1,10 @@
+{{ define "styles" }}
+  {{ $.Scratch.Set "style_opts" (dict "src" "scss/pages/tags.scss" "dest" "css/tags.css") }}
+{{ end }}
+
+{{ define "main" }}
+  <div class="post-list__container">
+    <h1>{{ i18n "tags" }}</h1>
+    {{ partial "browse-by-tag.html" . }}
+  </div>
+{{ end }}

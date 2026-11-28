@@ -1,0 +1,22 @@
+{{- $href := .Destination -}}
+{{- $scheme := "" -}}
+{{- with (try (urls.Parse $href)).Value -}}
+  {{- $scheme = lower .Scheme -}}
+  {{- if and (not $scheme) (not .Host) .Path -}}
+    {{- $path := strings.TrimPrefix "./" .Path -}}
+    {{- $page := $.PageInner -}}
+    {{- $url := . -}}
+    {{- with or ($page.GetPage $path) ($page.Resources.Get $path) (resources.Get $path) -}}
+      {{- $href = .RelPermalink -}}
+      {{- with $url.RawQuery -}}{{- $href = printf "%s?%s" $href . -}}{{- end -}}
+      {{- with $url.EscapedFragment -}}{{- $href = printf "%s#%s" $href . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if in (slice "ftp" "tel") $scheme -}}{{- $href = $href | safeURL -}}{{- end -}}
+<a href="{{ $href }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if in (slice "http" "https") $scheme }} target="_blank" rel="noreferrer noopener"
+  {{- else if eq $scheme "mailto" }} target="_blank" rel="noopener"{{ end -}}
+>{{ .Text }}</a>
+{{- /**/ -}}
