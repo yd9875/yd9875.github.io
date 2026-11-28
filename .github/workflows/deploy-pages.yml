@@ -1,0 +1,68 @@
+name: Deploy Hugo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      HUGO_VERSION: '0.170.1'
+      DART_SASS_VERSION: '1.108.2'
+      TZ: Asia/Seoul
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v7
+
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install Hugo and Dart Sass
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL --retry 3 -o sass.tar.gz \
+            "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          sha256sum --check <<'CHECKSUMS'
+          841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8  hugo.tar.gz
+          32d2eb5b83cbc180fce9657ff3c57401a9006c59eccfe0bfdde0aa755a66d42f  sass.tar.gz
+          CHECKSUMS
+          mkdir hugo
+          tar -xzf hugo.tar.gz -C hugo
+          tar -xzf sass.tar.gz
+          printf '%s\n' "$RUNNER_TEMP/hugo" "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+
+      - name: Build the site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --minify --baseURL "${PAGES_BASE_URL%/}/"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the site
+        id: deployment
+        uses: actions/deploy-pages@v5
