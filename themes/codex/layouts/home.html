@@ -2,6 +2,28 @@
     {{ $.Scratch.Set "style_opts" (dict "src" "scss/pages/about.scss" "dest" "css/about.css") }}
 {{ end }}
 
+{{ define "links" }}
+  {{ if .Params.motto }}
+  <style>
+    .splash .splash__motto {
+      display: grid;
+      grid-template-columns: max-content minmax(0, auto);
+      align-items: baseline;
+      column-gap: 0.75rem;
+      white-space: normal;
+    }
+
+    .splash__motto-translation {
+      color: #717171;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: normal;
+    }
+  </style>
+  {{ end }}
+{{ end }}
+
 {{ define "main" }}
 
 <div class="splash-container">
@@ -12,7 +34,16 @@
     {{ else with .Params.handle }}
     <span class="handle">@{{ . }}</span>
     {{ end }}
-    <h2>{{ .Params.subheading }}</h2>
+    {{ with .Params.motto }}
+    <h2 class="splash__motto">
+      {{- range . }}
+      <span lang="la">{{ .text }}</span>
+      <small class="splash__motto-translation" lang="ko">{{ .translation }}</small>
+      {{- end }}
+    </h2>
+    {{ else with .Params.subheading }}
+    <h2>{{ . }}</h2>
+    {{ end }}
     {{ partial "social-icons.html" .}}
   </div>
 </div>
