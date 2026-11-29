@@ -1,5 +1,5 @@
 +++
-title = '[배포][데모]영상기획 AGENT'
+title = '[배포][데모] 영상기획 AGENT'
 description = '브리프, 참고 자료, 대본, 장면별 콘티를 한 프로젝트에서 만드는 영상 기획 웹앱'
 date = 2026-11-29
 draft = false
