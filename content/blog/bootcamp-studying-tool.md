@@ -4,6 +4,7 @@ description = '부트캠프 수강 중 효율적인 학습을 위한 도구'
 date = 2026-11-28
 draft = false
 toc = true
+weight = -2
 +++
 
 # 1. 개요

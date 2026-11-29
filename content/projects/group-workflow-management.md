@@ -4,6 +4,7 @@ description = '조직·부서·개인 일정과 업무를 한곳에서 관리하
 date = 2026-11-29
 draft = false
 toc = true
+weight = -2
 +++
 
 # 1. 개요

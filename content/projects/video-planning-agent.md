@@ -4,6 +4,7 @@ description = '브리프, 참고 자료, 대본, 장면별 콘티를 한 프로�
 date = 2026-11-29
 draft = false
 toc = true
+weight = -1
 +++
 
 # 1. 개요

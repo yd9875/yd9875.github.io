@@ -4,6 +4,7 @@ description = 'Codex 블로그에서 Markdown 문법이 어떻게 표시되는�
 date = 2026-11-27
 draft = false
 toc = true
+weight = -1
 +++
 
 # 큰 제목
