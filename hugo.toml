@@ -23,6 +23,11 @@ style = 'github'
 [markup.tableOfContents]
 endLevel = 6
 
+[markup.goldmark.renderer]
+  unsafe = true
+
+
+
 [markup.goldmark.renderHooks.image]
 useEmbedded = 'fallback'
 
@@ -47,6 +52,12 @@ weight = 20
 
 [[menus.main]]
 identifier = 'projects'
-name = '프로젝트'
+name = '개인 프로젝트'
 pageRef = '/projects'
 weight = 30
+
+[[menus.main]]
+identifier = 'team-projects'
+name = '팀 프로젝트'
+pageRef = '/team-projects'
+weight = 40
