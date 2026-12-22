@@ -1,7 +1,7 @@
 +++
 title = '[SK 네트웍스 FAMILY AI 캠프] 39기 4주차 회고'
 description = '4주차 회고록'
-date = 2026-12-18
+date = 2026-12-22
 draft = false
 toc = true
 weight = -6
